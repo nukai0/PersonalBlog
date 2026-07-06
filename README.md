@@ -24,6 +24,20 @@
 **Фронтенд:** Vanilla JS, CSS3, HTML5  
 **Тесты:** xUnit, Moq, Npgsql
 
+## 📸 Скриншоты
+
+### Главная страница
+![Главная](screenshots/main-page.png)
+
+### Страница поста
+![Пост](screenshots/post-page.png)
+
+### Профиль пользователя
+![Профиль](screenshots/profile-page.png)
+
+### Уведомления
+![Уведомления](screenshots/notifications.png)
+
 ## 📬 Контакты
 
 - Telegram: [@skkmty](https://t.me/skkmty)
