@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - Мой блог</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Мой блог</h1>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <div id="auth-nav"></div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <img id="profile-avatar" class="profile-avatar-img" src="/frontend/images/default-avatar.png" alt="Avatar">
+                    <div id="avatar-controls" class="avatar-controls hidden">
+                        <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+                        <button id="upload-avatar-btn" class="btn btn-sm">📸 Загрузить</button>
+                        <button id="delete-avatar-btn" class="btn btn-sm btn-danger">🗑️ Удалить</button>
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <h2 id="profile-username">Загрузка...</h2>
+                    <div class="profile-stats">
+                        <div class="stat" id="followers-stat">
+                            <span class="stat-count" id="followers-count">0</span>
+                            <span class="stat-label">подписчиков</span>
+                        </div>
+                        <div class="stat" id="following-stat">
+                            <span class="stat-count" id="following-count">0</span>
+                            <span class="stat-label">подписок</span>
+                        </div>
+                    </div>
+                    <button id="follow-profile-btn" class="btn btn-primary hidden">Подписаться</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-lists">
+            <div class="tab-buttons">
+                <button id="posts-tab" class="tab-btn active">Посты</button>
+                <button id="followers-tab" class="tab-btn">Подписчики</button>
+                <button id="following-tab" class="tab-btn">Подписки</button>
+            </div>
+            <div id="posts-list" class="posts-list"></div>
+            <div id="posts-pagination" class="pagination"></div>
+            <div id="users-list" class="users-list hidden"></div>
+        </div>
+    </main>
+
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/avatar.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/subscription.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/posts.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

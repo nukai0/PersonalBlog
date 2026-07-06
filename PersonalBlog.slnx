@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/PersonalBlog.Tests/PersonalBlog.Tests.csproj" />
+  </Folder>
+  <Project Path="backend/backend.csproj" />
+</Solution>
