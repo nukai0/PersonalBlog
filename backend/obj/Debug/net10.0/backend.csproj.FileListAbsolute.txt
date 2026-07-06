@@ -135,3 +135,4 @@ C:\Users\msari\OneDrive\Desktop\C#\WebApi\PersonalBlog\backend\bin\Debug\net10.0
 C:\Users\msari\OneDrive\Desktop\C#\WebApi\PersonalBlog\backend\bin\Debug\net10.0\Elastic.Clients.Elasticsearch.dll
 C:\Users\msari\OneDrive\Desktop\C#\WebApi\PersonalBlog\backend\bin\Debug\net10.0\Elastic.Esql.dll
 C:\Users\msari\OneDrive\Desktop\C#\WebApi\PersonalBlog\backend\bin\Debug\net10.0\Elastic.Transport.dll
+C:\Users\msari\OneDrive\Desktop\C#\WebApi\PersonalBlog\backend\obj\Debug\net10.0\backend.sourcelink.json
