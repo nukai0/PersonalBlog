@@ -25,15 +25,12 @@ public class PostLikeService : IPostLikeService
     
     public async Task<ToggleLikeResultDto> TogglePostLikeAsync(int postId, int userId)
     {
-        // Проверка существования поста
         if (!await _postService.PostExistsAsync(postId))
             throw new KeyNotFoundException($"Post with id: {postId} not found");
 
-        // Нельзя лайкнуть свой пост
         if (await _postService.UserOwnsPostAsync(postId, userId))
             throw new InvalidOperationException("Cannot like your own post");
         
-        // Находим существующий лайк
         var existingLike = await _context.PostLikes
             .FirstOrDefaultAsync(l => l.PostId == postId && l.UserId == userId);
 

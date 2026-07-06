@@ -28,11 +28,9 @@ public class SubscriptionService : ISubscriptionService
 
     public async Task<SubscriptionResponseDto> FollowAsync(int subscriberId, int authorId)
     {
-        // Нельзя подписаться на себя
         if (subscriberId == authorId)
             throw new InvalidOperationException("Cannot follow yourself");
 
-        // Подписан ли уже
         if (await IsFollowingAsync(subscriberId, authorId))
             throw new InvalidOperationException("already following");
 

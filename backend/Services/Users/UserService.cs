@@ -19,7 +19,6 @@ public class UserService : IUserService
 
     public async Task<string> UploadAvatarAsync(int userId, IFormFile file)
     {
-        // Проверка типа файла
         var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp"};
 
         var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
@@ -27,11 +26,9 @@ public class UserService : IUserService
         if (!allowedExtensions.Contains(extension))
             throw new ArgumentException("Only images are allowed (jpg, jpeg, png, gif, webp)");
         
-        // Проверка размера (максимум 2 MB)
         if (file.Length > 2 * 1024 * 1024)
             throw new ArgumentException("Maximum file size 2MB");
 
-        // Определяем корневую папку 
         var webRootPath = _webHostEnvironment.WebRootPath;
         if (string.IsNullOrEmpty(webRootPath))
         {
@@ -40,16 +37,13 @@ public class UserService : IUserService
                 Directory.CreateDirectory(webRootPath);
         }
 
-        // Создаем директорию если нет
         var uploadsFolder = Path.Combine(webRootPath, "uploads", "avatars");
         if (!Directory.Exists(uploadsFolder))
             Directory.CreateDirectory(uploadsFolder);
 
-        // Проверяем существует ли пользователь
         var user = await _context.Users.FindAsync(userId) 
         ?? throw new KeyNotFoundException("User not found");
 
-        // Удаляем старый аватар если есть
         if (!string.IsNullOrEmpty(user.AvatarPath))
         {
             var oldPath = Path.Combine(webRootPath, user.AvatarPath.TrimStart('/'));
@@ -57,7 +51,6 @@ public class UserService : IUserService
                 File.Delete(oldPath);
         }
 
-        // Сохрыняем новый файл
         var fileName = $"{userId}_{DateTime.Now.Ticks}{extension}";
         var filePath = Path.Combine(uploadsFolder, fileName);
 
@@ -66,7 +59,6 @@ public class UserService : IUserService
             await file.CopyToAsync(stream);
         }
 
-        // Сохраняем путь в БД
         var avatarPath = $"/uploads/avatars/{fileName}";
         user.AvatarPath = avatarPath;
         await _context.SaveChangesAsync();
@@ -80,17 +72,14 @@ public class UserService : IUserService
         if (user == null || string.IsNullOrEmpty(user.AvatarPath))
             return;
 
-        // Определяем корневую папку
         var webRootPath = _webHostEnvironment.WebRootPath;
         if (string.IsNullOrEmpty(webRootPath))
             webRootPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
 
-        // Удаляем файл
         var fullPath = Path.Combine(webRootPath, user.AvatarPath.TrimStart('/'));
         if (File.Exists(fullPath))
             File.Delete(fullPath);
 
-        // Удаляем путь из БД
         user.AvatarPath = null;
         await _context.SaveChangesAsync();
     }

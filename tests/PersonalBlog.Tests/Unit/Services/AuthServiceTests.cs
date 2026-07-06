@@ -27,7 +27,6 @@ public class AuthServiceTests : IDisposable
 
         _context = new AppDbContext(options);
 
-        // Настраиваем IConfiguration
         var configData = new Dictionary<string, string?>
         {
             ["Jwt:Key"] = "SuperSecretKey123456789012345678901234567890123",

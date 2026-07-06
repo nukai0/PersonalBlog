@@ -24,7 +24,6 @@ public class ApiTests : IClassFixture<WebApplicationFactory<Program>>
         {
             builder.ConfigureServices(services =>
             {
-                // Убираем все регистрации DbContext
                 var descriptors = services
                     .Where(d => d.ServiceType == typeof(DbContextOptions<AppDbContext>) ||
                                 d.ServiceType == typeof(DbContextOptions))
@@ -33,7 +32,6 @@ public class ApiTests : IClassFixture<WebApplicationFactory<Program>>
                 foreach (var descriptor in descriptors)
                     services.Remove(descriptor);
 
-                // Убираем провайдеры БД
                 var providerDescriptors = services
                     .Where(d => d.ServiceType.FullName?.Contains("EntityFrameworkCore") == true)
                     .ToList();
@@ -44,7 +42,6 @@ public class ApiTests : IClassFixture<WebApplicationFactory<Program>>
                 services.AddDbContext<AppDbContext>(options =>
                     options.UseNpgsql(TestConnectionString));
 
-                // Отключаем авторизацию для тестов
                 services.Configure<Microsoft.AspNetCore.Authorization.AuthorizationOptions>(options =>
                 {
                     options.DefaultPolicy = new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder()
@@ -52,7 +49,6 @@ public class ApiTests : IClassFixture<WebApplicationFactory<Program>>
                         .Build();
                 });
 
-                // Подменяем сервисы на моки
                 var elasticDescriptor = services.SingleOrDefault(d => d.ServiceType == typeof(IElasticsearchService));
                 if (elasticDescriptor != null)
                     services.Remove(elasticDescriptor);
@@ -79,7 +75,6 @@ public class ApiTests : IClassFixture<WebApplicationFactory<Program>>
         await context.Database.EnsureDeletedAsync();
         await context.Database.EnsureCreatedAsync();
 
-        // 1. Создаём пользователя
         var user = new backend.Models.User
         {
             Id = 1,
@@ -91,8 +86,9 @@ public class ApiTests : IClassFixture<WebApplicationFactory<Program>>
         context.Users.Add(user);
         await context.SaveChangesAsync();
 
-        // 2. Создаём пост
         var dto = new PostCreateDto { Title = "Integration Test", Content = "Integration Content" };
+
+        // Act
         var response = await client.PostAsJsonAsync("/api/posts", dto);
 
         // Assert
@@ -102,16 +98,26 @@ public class ApiTests : IClassFixture<WebApplicationFactory<Program>>
     [Fact]
     public async Task GetPosts_ReturnsOk()
     {
+        // Arrange
         var client = _factory.CreateClient();
+
+        // Act
         var response = await client.GetAsync("/api/posts?page=1&pageSize=10");
+
+        // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
     [Fact]
     public async Task GetNonExistentPost_ReturnsNotFound()
     {
+        // Arrange
         var client = _factory.CreateClient();
+
+        // Act
         var response = await client.GetAsync("/api/posts/9999");
+
+        // Assert
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 }

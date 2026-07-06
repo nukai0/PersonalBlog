@@ -23,25 +23,21 @@ public class AuthService : IAuthService
 
     public async Task<AuthResponseDto> RegisterAsync(RegisterDto dto)
     {
-        // Проверка имени
         if (string.IsNullOrWhiteSpace(dto.Username))
             throw new ArgumentException("Username is required");
 
         if (dto.Username.Length < 4)
             throw new ArgumentException("Username must be at least 4 characters");
 
-        // Проверка почты
         if (!IsValidEmail(dto.Email))
             throw new ArgumentException("Invalid email format");
 
-        // Проверка пароля
         if (string.IsNullOrWhiteSpace(dto.Password))
             throw new ArgumentException("Password is required");
 
         if (dto.Password.Length < 8)
             throw new ArgumentException("Password must be at least 8 characters");
-        
-        // Проверка, существует ли такой пользователь с почтой
+
         var existingUser = await _context.Users
             .FirstOrDefaultAsync(u => u.Email == dto.Email);
         
@@ -80,20 +76,16 @@ public class AuthService : IAuthService
 
     public async Task<AuthResponseDto> LoginAsync(LoginDto dto)
     {
-        // Проверка почты
         if (!IsValidEmail(dto.Email))
             throw new ArgumentException("Invalid email format");
 
-        // Проверка пароля
         if (string.IsNullOrWhiteSpace(dto.Password))
             throw new ArgumentException("Password is required");
 
-        // Проверка на существование пользователя с такой почтой
         var user = await _context.Users
             .FirstOrDefaultAsync(u => u.Email == dto.Email) 
             ?? throw new UnauthorizedAccessException("Invalid email or password");
-            
-        // Проверка на совпадение паролей
+
         bool isPasswordValid = BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash);
         if (!isPasswordValid)
             throw new UnauthorizedAccessException("Invalid email or password");

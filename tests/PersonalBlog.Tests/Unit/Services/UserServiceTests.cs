@@ -30,7 +30,6 @@ public class UserServiceTests : IDisposable
 
         _context = new AppDbContext(options);
         
-        // Для тестов используем пустой WebHostEnvironment
         _webHostEnvironment = new HostEnvironment();
         _subscriptionServiceMock = new Mock<ISubscriptionService>();
 
@@ -70,7 +69,6 @@ public class UserServiceTests : IDisposable
     }
 }
 
-// Вспомогательный класс для имитации IWebHostEnvironment
 public class HostEnvironment : IWebHostEnvironment
 {
     public string ApplicationName { get; set; } = "Test";

@@ -12,7 +12,6 @@ public class MappingProfile : Profile
 {
     public MappingProfile()
     {
-        // Посты
         CreateMap<PostCreateDto, Post>();
         CreateMap<PostUpdateDto, Post>();
         CreateMap<Post, PostResponseDto>()
@@ -27,7 +26,6 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.CommentsCount,
                 opt => opt.MapFrom(src => src.Comments.Count));
 
-        // Elasticsearch посты
         CreateMap<Post, PostDocument>()
             .ForMember(dest => dest.AuthorId,
                 opt => opt.MapFrom(src => src.Author.Id))
@@ -40,7 +38,6 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.CommentsCount,
                 opt => opt.MapFrom(src => src.Comments.Count));
 
-        // Комментарии
         CreateMap<CommentCreateDto, Comment>();
         CreateMap<Comment, CommentResponseDto>()
             .ForMember(dest => dest.AuthorName,
@@ -48,12 +45,10 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.AuthorAvatar,
                 opt => opt.MapFrom(src => src.User.AvatarPath));
 
-        // Лайки постов
         CreateMap<PostLike, PostLikeResponseDto>()
             .ForMember(dest => dest.UserName,
                 opt => opt.MapFrom(src => src.User.Username));
 
-        // Подписки
         CreateMap<Subscription, SubscriptionResponseDto>()
             .ForMember(dest => dest.SubscriberName,
                 opt => opt.MapFrom(src => src.Subscriber.Username))

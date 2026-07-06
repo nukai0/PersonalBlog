@@ -45,7 +45,6 @@ public class ElasticsearchService : IElasticsearchService
                 TotalCount = 0
             };
 
-        // Создаем поисковый запрос
         var response = await _client.SearchAsync<PostDocument>(s => s
             .Indices(IndexName)
             .From(from) 

@@ -8,12 +8,10 @@ if (document.getElementById('login-form')) {
         
         try {
             const data = await authApi.login(email, password);
-            // Сохраняем токен и получаем полные данные пользователя
             localStorage.setItem('token', data.token);
             const fullUser = await userApi.getMe();
             localStorage.setItem('user', JSON.stringify(fullUser));
 
-            // Переходим на главную
             window.location.href = 'index.html';
         } catch (error) {
             document.getElementById('error-message').textContent = error.message;
@@ -32,11 +30,9 @@ if (document.getElementById('register-form')) {
         
         try {
             const data = await authApi.register(username, email, password);
-            // Сохраняем токен и получаем полные данные пользователя
             localStorage.setItem('token', data.token);
             const fullUser = await userApi.getMe();
             localStorage.setItem('user', JSON.stringify(fullUser));
-            // Переходим на главную
             window.location.href = 'index.html';
         } catch (error) {
             document.getElementById('error-message').textContent = error.message;
