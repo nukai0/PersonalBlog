@@ -26,7 +26,7 @@
 
 ## 📬 Контакты
 
-- Telegram: [@skkmty](https://t.me/skkmty))
+- Telegram: [@skkmty](https://t.me/skkmty)
 - Почта: m.sarichev1@gmail.com
 
 ## 📦 Запуск
