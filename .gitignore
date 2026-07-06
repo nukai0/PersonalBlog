@@ -55,3 +55,13 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# VS Code
+.vscode/
+
+# User secrets
+appsettings.Development.json
+appsettings.Production.json
+
+# Elasticsearch data
+elasticsearch/
