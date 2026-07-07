@@ -4,6 +4,7 @@ using backend.Services.Elasticsearch;
 using backend.Services.Notifications;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using System.Net;
@@ -16,10 +17,16 @@ namespace PersonalBlog.Tests.Integration;
 public class ApiTests : IClassFixture<WebApplicationFactory<Program>>
 {
     private readonly WebApplicationFactory<Program> _factory;
-    private const string TestConnectionString = "Host=localhost;Database=blog_test;Username=postgres;Password=1234";
 
     public ApiTests(WebApplicationFactory<Program> factory)
     {
+        var config = new ConfigurationBuilder()
+            .SetBasePath(Directory.GetCurrentDirectory())
+            .AddJsonFile("appsettings.Test.json", optional: false)
+            .Build();
+
+        var testConnectionString = config.GetConnectionString("DefaultConnection");
+
         _factory = factory.WithWebHostBuilder(builder =>
         {
             builder.ConfigureServices(services =>
@@ -40,7 +47,7 @@ public class ApiTests : IClassFixture<WebApplicationFactory<Program>>
                     services.Remove(descriptor);
 
                 services.AddDbContext<AppDbContext>(options =>
-                    options.UseNpgsql(TestConnectionString));
+                    options.UseNpgsql(testConnectionString));
 
                 services.Configure<Microsoft.AspNetCore.Authorization.AuthorizationOptions>(options =>
                 {

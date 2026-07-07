@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "1yh8xl1yRzs=",
+  "dgSpecHash": "OSLiuam4UYM=",
   "success": true,
   "projectFilePath": "C:\\Users\\msari\\OneDrive\\Desktop\\C#\\WebApi\\PersonalBlog\\tests\\PersonalBlog.Tests\\PersonalBlog.Tests.csproj",
   "expectedPackageFiles": [
@@ -82,7 +82,7 @@
     {
       "code": "NU1903",
       "level": "Warning",
-      "message": "У пакета \"AutoMapper\" 12.0.1 есть известная уязвимость https://github.com/advisories/GHSA-rvv3-g6hj-g44x (уровень серьезности: высокий)",
+      "message": "У пакета \"AutoMapper\" 12.0.1 есть известная уязвимость https://github.com/advisories/GHSA-rvv3-g6hj-g44x (уровень серьезности: высокий уровень)",
       "projectPath": "C:\\Users\\msari\\OneDrive\\Desktop\\C#\\WebApi\\PersonalBlog\\tests\\PersonalBlog.Tests\\PersonalBlog.Tests.csproj",
       "warningLevel": 1,
       "filePath": "C:\\Users\\msari\\OneDrive\\Desktop\\C#\\WebApi\\PersonalBlog\\tests\\PersonalBlog.Tests\\PersonalBlog.Tests.csproj",
@@ -94,7 +94,7 @@
     {
       "code": "NU1903",
       "level": "Warning",
-      "message": "У пакета \"Microsoft.OpenApi\" 2.0.0 есть известная уязвимость https://github.com/advisories/GHSA-v5pm-xwqc-g5wc (уровень серьезности: высокий)",
+      "message": "У пакета \"Microsoft.OpenApi\" 2.0.0 есть известная уязвимость https://github.com/advisories/GHSA-v5pm-xwqc-g5wc (уровень серьезности: высокий уровень)",
       "projectPath": "C:\\Users\\msari\\OneDrive\\Desktop\\C#\\WebApi\\PersonalBlog\\tests\\PersonalBlog.Tests\\PersonalBlog.Tests.csproj",
       "warningLevel": 1,
       "filePath": "C:\\Users\\msari\\OneDrive\\Desktop\\C#\\WebApi\\PersonalBlog\\tests\\PersonalBlog.Tests\\PersonalBlog.Tests.csproj",

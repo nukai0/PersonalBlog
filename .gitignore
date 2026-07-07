@@ -63,5 +63,8 @@ nunit-*.xml
 appsettings.Development.json
 appsettings.Production.json
 
+# Test secrets
+appsettings.Test.json
+
 # Elasticsearch data
 elasticsearch/
