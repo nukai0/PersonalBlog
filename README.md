@@ -46,11 +46,40 @@
 ## 📦 Запуск
 
 ```bash
-# Клонировать репозиторий
+# 1. Клонировать репозиторий
 git clone https://github.com/nukai0/PersonalBlog.git
 cd PersonalBlog
+```
 
-# Настроить БД и запустить
+### 2. Настройка `appsettings.Development.json`
+
+Создайте файл `backend/appsettings.Development.json` со следующим содержимым:
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=localhost;Database=PersonalBlogDb;Username=postgres;Password=ВВЕДИ_СВОЙ_ПАРОЛЬ"
+  },
+  "Jwt": {
+    "Key": "ВВЕДИ_СВОЙ_СЕКРЕТНЫЙ_КЛЮЧ"
+  }
+}
+```
+
+> ⚠️ **Важно:** Этот файл добавлен в `.gitignore`, поэтому он не попадёт на GitHub.
+
+### 3. Создайте базу данных
+
+```sql
+CREATE DATABASE PersonalBlogDb;
+```
+
+### 4. Примените миграции и запустите
+
+```bash
 cd backend
 dotnet ef database update
 dotnet run
+```
+
+Приложение будет доступно по адресу: `http://localhost:5077`
